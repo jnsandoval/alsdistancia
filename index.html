@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Distancia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-card">
+    <h1 class="app-title">Análisis de Distancia</h1>
+
+    <!-- Selectores Nodo inicial y Nodo final -->
+    <section class="selector-row">
+      <div class="field-group">
+        <label for="punto-inicial">Nodo inicial</label>
+        <select id="punto-inicial"></select>
+      </div>
+
+      <div class="field-group">
+        <label for="punto-final">Nodo final</label>
+        <select id="punto-final"></select>
+      </div>
+    </section>
+
+    <!-- Botón Consultar Ruta -->
+    <div class="center-action">
+      <button id="btn-consultar" type="button" class="btn-primary">Consultar Ruta</button>
+    </div>
+
+    <!-- Mensaje de error / aviso en consulta -->
+    <p id="mensaje-consulta" class="mensaje-estado" role="alert"></p>
+
+    <!-- Resultados -->
+    <section class="results-section">
+      <div class="result-row">
+        <span class="result-label">Conexión directa :</span>
+        <div id="resultado-directo" class="result-box">—</div>
+      </div>
+
+      <div class="result-row">
+        <span class="result-label">Con nodo intermedio :</span>
+        <div id="resultado-intermedio" class="result-box">—</div>
+      </div>
+    </section>
+
+    <!-- Nodos registrados -->
+    <section class="list-section">
+      <h2>Nodos registrados</h2>
+      <div id="lista-nodos" class="nodos-chips"></div>
+    </section>
+
+    <!-- Conexiones registradas -->
+    <section class="list-section">
+      <h2>Conexiones registradas</h2>
+      <ul id="lista-conexiones" class="lista-conexiones">
+        <li class="vacio">No hay conexiones registradas.</li>
+      </ul>
+    </section>
+
+    <!-- Botón Agregar Nodo -->
+    <div class="center-action add-section">
+      <button id="btn-toggle-agregar" type="button" class="btn-agregar" aria-expanded="false">
+        <span class="plus-icon" aria-hidden="true">+</span>
+        <span>Agregar Nodo</span>
+      </button>
+    </div>
+
+    <!-- Panel desplegable para agregar nodo y conexiones -->
+    <section id="panel-agregar" class="panel-agregar hidden">
+      <div class="sub-block">
+        <h3>1. Nuevo nodo (enlazar)</h3>
+
+        <div class="field-group-sm">
+          <label for="nuevo-nodo">Nombre del nodo</label>
+          <input type="text" id="nuevo-nodo" placeholder="Ej: K" maxlength="20">
+        </div>
+
+        <div class="two-col-grid">
+          <div class="field-group-sm">
+            <label for="nuevo-enlace">Enlazar con</label>
+            <select id="nuevo-enlace"></select>
+          </div>
+          <div class="field-group-sm">
+            <label for="nueva-distancia">Distancia (km)</label>
+            <input type="number" id="nueva-distancia" placeholder="Ej: 15" min="0.1" step="any">
+          </div>
+        </div>
+
+        <div class="center-action">
+          <button id="btn-guardar-nodo" type="button" class="btn-secondary">
+            Agregar y enlazar nodo
+          </button>
+        </div>
+      </div>
+
+      <div class="sub-block divider-top">
+        <h3>2. Conectar nodos existentes</h3>
+
+        <div class="conexion-row">
+          <select id="con-origen" aria-label="Nodo origen"></select>
+          <select id="con-destino" aria-label="Nodo destino"></select>
+          <div class="km-input-wrap">
+            <input type="number" id="con-distancia" placeholder="5" min="0.1" step="any" aria-label="Distancia en kilómetros">
+            <span class="km-unit">km</span>
+          </div>
+        </div>
+
+        <div class="center-action">
+          <button id="btn-guardar-conexion" type="button" class="btn-secondary">
+            Guardar conexión
+          </button>
+        </div>
+      </div>
+
+      <p id="mensaje-estado" class="mensaje-estado" role="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
